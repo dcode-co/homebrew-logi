@@ -2,29 +2,33 @@ class Logi < Formula
   desc "CLI for logi — Dcode app-based Identity Provider"
   homepage "https://github.com/dcode-co"
   url "https://rubygems.org/downloads/logi-cli-0.1.0.gem"
+  version "0.1.0"
   sha256 "3f359c8537d06e27053de9ce4a7c824e7e59d3ce36c51618af37bfc8dc21b9c1"
   license "MIT"
-  version "0.1.0"
 
   depends_on "ruby"
 
   def install
-    # Install the gem and all dependencies into the formula's private libexec
-    # so we don't pollute the user's system or Homebrew's Ruby gem path.
-    # env_script_all_files at the end wraps each executable with a shim that
-    # exports GEM_HOME / GEM_PATH pointing here, so `logi` finds its deps
-    # regardless of the user's RBENV / ASDF / system-ruby setup.
+    # Install the gem and ALL its runtime dependencies into the formula's
+    # private libexec so we don't pollute the user's system or Homebrew's
+    # default gem path. env_script_all_files at the end wraps each exe with
+    # a shim that exports GEM_HOME / GEM_PATH pointing here, so `logi` finds
+    # its deps regardless of the user's rbenv / asdf / system-ruby setup.
+    #
+    # NOTE: we install BY NAME from RubyGems instead of `cached_download` so
+    # `gem install` resolves and fetches transitive deps (thor, tty-prompt,
+    # tty-table, pastel, jwt, webrick). Installing the local .gem alone
+    # silently skips deps and produces a broken executable
+    # (`Gem::MissingSpecError`).
     ENV["GEM_HOME"] = libexec
     ENV["GEM_PATH"] = libexec
 
-    system "gem", "install", cached_download,
+    system "gem", "install", "logi-cli",
+           "--version", version.to_s,
            "--no-document",
            "--install-dir", libexec,
-           "--bindir", libexec/"bin",
-           "--ignore-dependencies", "false"
+           "--bindir", libexec/"bin"
 
-    # Move executables into Homebrew's bin/ via shims (env_script_all_files
-    # rewrites them to source GEM_HOME/GEM_PATH first).
     bin.install Dir[libexec/"bin/*"]
     bin.env_script_all_files libexec/"bin",
                               GEM_HOME: ENV["GEM_HOME"],
