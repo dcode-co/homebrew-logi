@@ -1,9 +1,9 @@
 class Logi < Formula
   desc "CLI for logi — Dcode app-based Identity Provider"
   homepage "https://github.com/dcode-co"
-  url "https://rubygems.org/downloads/logi-cli-0.1.0.gem"
-  version "0.1.0"
-  sha256 "3f359c8537d06e27053de9ce4a7c824e7e59d3ce36c51618af37bfc8dc21b9c1"
+  url "https://rubygems.org/downloads/logi-cli-0.2.0.gem"
+  version "0.2.0"
+  sha256 "3ad8ab464804a869f7b374b09aef555b3f85dffaa8fc5986941da3418e55c2ee"
   license "MIT"
 
   depends_on "ruby"
